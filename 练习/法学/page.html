@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src http://127.0.0.1:11434; img-src data:; base-uri 'none'; form-action 'none'">
+<title>知页 · 法律论文阅读助手</title>
+<style>/*STYLE*/</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="logo" viewBox="0 0 40 40"><path fill="#387760" d="M2 8 17 14V36L2 29Z"/><path fill="#84B797" d="m20 14 17-8v22l-17 8z"/><path fill="#DE9751" d="M5 4 19 1 30 5 18 11Z"/></symbol>
+<symbol id="talk" viewBox="0 0 24 24"><path d="M9 19H6l-4 3 1-6a9 9 0 1 1 6 3M8 9h8m-8 4h5"/></symbol>
+<symbol id="shelf" viewBox="0 0 24 24"><path d="M3 4h4v16H3zM10 4v16m3-15 4-1 4 15-4 1z"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V9m7 11V4m7 16v-7"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M12 21V4M5 11l7-7 7 7"/></symbol>
+</defs></svg>
+<aside><div class="brand"><svg><use href="#logo"/></svg>知页 <small>ZHIYE</small></div>
+<button id="fresh" class="primary">＋　新对话</button>
+<nav><button data-page="chat" class="active"><svg><use href="#talk"/></svg>论文问答</button>
+<button data-page="library"><svg><use href="#shelf"/></svg>资料库</button>
+<button data-page="review"><svg><use href="#chart"/></svg>评测记录</button></nav>
+<div id="recent"><small>本次会话</small><div id="history"></div></div>
+<div class="bottom"><small>当前资料库</small><strong id="corpusTitle"></strong><span id="counter"></span><button id="about">资料来源与使用说明 ↗</button></div></aside>
+<main>
+<header><b id="viewtitle">论文问答</b><span class="status" id="status">本机检索</span><button id="tune">检索设置</button></header>
+<section id="chat">
+<div id="feed"><div id="welcome">
+<div id="art"><svg viewBox="0 0 260 150" aria-hidden="true"><g stroke="#30694e" fill="none" stroke-linejoin="round">
+<circle cx="163" cy="55" r="47" fill="#f7c682" stroke="none"/>
+<g id="waves"></g>
+<path d="M31 81Q86 70 129 105Q170 70 227 81V122Q170 108 129 139Q83 108 31 122Z" fill="#6c967f"/>
+<path d="M36 76Q83 67 129 101Q175 67 222 76V117Q169 104 129 134Q82 104 36 117Z" fill="#f7f6ef"/>
+<path d="M46 67Q94 66 129 101Q164 66 212 67V111Q162 103 129 134Q97 103 46 111Z" fill="#fffefa"/>
+<path d="M129 101V134M57 79Q89 78 118 102M57 87Q92 87 118 109M57 95Q89 94 109 109M140 102Q169 78 201 79M140 109Q166 87 201 87M151 109Q171 94 201 95"/>
+<path d="M78 17v28M64 31h28M53 49v12m-6-6h12M224 30v14m-7-7h14" stroke-width="2"/></g></svg></div>
+<h1>读论文，查出处</h1><p id="lead"></p><div id="examples"></div></div>
+<div id="messages" role="log" aria-live="polite"></div></div>
+<form id="ask"><div class="composer"><textarea maxlength="400" id="question" rows="2" placeholder="输入问题，或接着上文追问…" aria-label="你的问题" required></textarea>
+<div class="tools"><select id="scope" aria-label="选择论文范围"></select><span id="mode"></span><span id="context"></span><button class="primary" id="send" aria-label="发送提问"><svg><use href="#arrow"/></svg></button></div></div>
+<div class="tip">Enter 发送 · Shift + Enter 换行　｜　论文仅代表作者观点，不构成法律意见</div></form></section>
+<section id="library" hidden><div class="wrap"><h2>资料库</h2><p id="summary"></p>
+<div class="row"><button id="append">添加资料</button><button id="replace">替换全部</button><button id="reset">恢复论文</button>
+<input type="file" id="files" accept=".txt,.md" multiple hidden>
+<input id="filter" type="search" placeholder="查作者、主题、篇名或正文" aria-label="搜索资料"></div>
+<p class="note">可选择 UTF-8 编码的 TXT、Markdown，每批不超过 5 MB。资料变更后开启新会话，原会话及评测快照仍可查看。刷新页面会恢复内置论文。</p>
+<div id="catalog"></div></div></section>
+<section id="review" hidden><div class="wrap"><h2>评测记录</h2><p>每行一个问题，可用 Tab 分隔问题和预期答案。批量测试检索整个资料库，独立运行，不沿用对话上下文。追问可从聊天单独加入。</p>
+<textarea id="batch" rows="4" placeholder="粘贴你自己核对过的问题，每行一道" aria-label="批量问题"></textarea>
+<div class="row"><button id="run" class="primary">开始评测</button><button id="copy">复制结果表</button><button id="clear">清空记录</button></div>
+<div id="scores"></div><p class="note">准确率按全部问题计算，引用正确率按非拒答问题计算，两项均需对应问题全部人工核对后才显示。拒答率为拒答数除以总数。刷新前请复制保存。</p><div id="results"></div></div></section>
+</main>
+<dialog id="dialog"><div class="row"><h2 id="subject"></h2><button id="close" aria-label="关闭">关闭 ×</button></div><div id="panel"></div></dialog>
+<dialog id="settings"><div class="row"><h2>检索设置</h2><button id="cancel">取消</button></div>
+<label>最多召回的片段数 <select id="top"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></label>
+<label>回答方式 <select id="method"><option value="">本地原文摘答</option><option value="llm">本机大模型</option></select></label>
+<label id="modelbox" hidden>模型名称 <input id="model" value="qwen2.5:3b" maxlength="90"></label>
+<p>摘答模式全程离线。大模型模式需要已启动的本机服务，允许当前页面访问 127.0.0.1:11434。只发送问题、检索词和召回片段。连接失败时提示错误，不计入评测。</p>
+<button class="primary" id="save">应用设置</button></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="application/json" id="data">__DATA__</script><script>/*ENGINE*/</script><script>/*APP*/</script>
+</body></html>
